@@ -1,3 +1,5 @@
+import pytest
+
 from calculadora import somar, subtrair, multiplicar, dividir
 
 
@@ -11,3 +13,12 @@ def test_subtrair():
 
 def test_multiplicar():
     assert multiplicar(4, 3) == 12
+
+
+def test_dividir():
+    assert dividir(6, 3) == 2
+
+
+def test_dividir_por_zero():
+    with pytest.raises(ValueError):
+        dividir(1, 0)
